@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>성모님의 발현 그 의미와 메시지 그리고 기적들</title>
-<meta name="claude:search" content="파티마, 루르드, 과달루페의 성모 발현을 소개하는 한국어 정보 웹사이트. 각 발현지마다 기적, 메시지, 의미를 세 갈래로 나누어 설명하고, 발현지별로 골라 보는 연표와 옆으로 넘기는 성지 사진 갤러리, 마지막에 세 발현을 한눈에 비교하는 표가 있다. 성지 사진을 깐 푸른 헤더와 성모 마리아의 푸른색, 장미색으로 꾸민 가톨릭 신심 사이트.">
+<meta name="claude:search" content="파티마, 루르드, 과달루페의 성모 발현을 소개하는 한국어 정보 웹사이트. 각 발현지마다 기적, 메시지, 의미를 세 갈래로 나누어 설명하고, 발현지별로 골라 보는 연표와 옆으로 넘기는 성지 사진 갤러리, 마지막에 세 발현을 한눈에 비교하는 표가 있다. 세 성지 사진이 차례로 바뀌는 푸른 헤더와 성모 마리아의 푸른색, 장미색으로 꾸민 가톨릭 신심 사이트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1330);--bg2:light-dark(#eef2fb,#131c42);--ink:light-dark(#141a33,#e9edfa);--mute:light-dark(#4a5373,#aab3d4);--blue:light-dark(#1f3f99,#7d9cff);--deep:#16296b;--rose:light-dark(#b8325e,#f07aa1);--line:light-dark(#d5dcee,#29356a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;text-wrap:balance;margin:0}
 .band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
@@ -29,7 +29,14 @@ h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;text-wrap:balance;marg
 
 <style>
 .hero{background:#1d4fc4;color:#fff;padding-bottom:0;position:relative;isolation:isolate;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url("images/hero-bg.jpg") center 40%/cover no-repeat;opacity:.8}
+.slides{position:absolute;inset:0;z-index:-2}
+.slides div{position:absolute;inset:0;background:center 35%/cover no-repeat;opacity:0;transition:opacity 1.8s ease;transform:scale(1.04)}
+.slides div.on{opacity:.8;animation:kb 7s linear forwards}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.slide-cap{position:absolute;right:max(5vw,16px);bottom:18px;display:flex;align-items:center;gap:10px;font-size:14px;color:#eef3ff;text-shadow:0 1px 8px rgba(8,30,90,.6)}
+.dots{display:flex;gap:6px}.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer}
+.dots button.on{background:#fff}
+.dots button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,72,190,.78) 0%,rgba(22,72,190,.5) 55%,rgba(22,72,190,.25) 100%)}
 .hero h1,.hero p{text-shadow:0 2px 12px rgba(8,30,90,.55)}
 .hero p{color:#eef3ff}
@@ -41,7 +48,13 @@ h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;text-wrap:balance;marg
 .cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff55;color:#fff;text-decoration:none;font-weight:500}
 .cta a:hover,.cta a:focus-visible{background:#fff;color:var(--deep);outline:none}
 </style>
-<header class="band hero">
+<header class="band hero" id="top">
+  <div class="slides" aria-hidden="true">
+    <div class="on" style="background-image:url('images/hero-1.jpg')" data-cap="파티마 · 묵주기도의 성모 대성당"></div>
+    <div style="background-image:url('images/hero-2.jpg')" data-cap="루르드 · 마사비엘 동굴"></div>
+    <div style="background-image:url('images/hero-3.jpg')" data-cap="과달루페 · 옛 대성당과 새 대성당"></div>
+  </div>
+  <div class="slide-cap"><span id="capt">파티마 · 묵주기도의 성모 대성당</span><div class="dots" id="dots"></div></div>
   <div class="wrap">
     <div class="txt">
       <h1>성모님의 발현<br>그 의미와 메시지<br>그리고 기적들</h1>
@@ -54,13 +67,31 @@ h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;text-wrap:balance;marg
 </header>
 
 <style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
-.tabs a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 16px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
-.tabs a.on,.tabs a:hover,.tabs a:focus-visible{color:var(--blue);border-bottom-color:var(--rose);outline:none}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px) 6px}
+.tabs .wrap{display:flex;flex-direction:column;gap:6px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.big a{--c:#1f3f99;--t:light-dark(#e8eefb,#1a2550);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:6px 8px;border-radius:12px;background:var(--t);color:light-dark(var(--c),#fff);text-decoration:none;text-align:center;transition:background .2s,color .2s,padding .2s,min-height .2s}
+.big a b{font-family:"Gowun Batang",serif;font-size:18px;line-height:1.2}
+.big a small{font-size:13px;opacity:.85;line-height:1.3;transition:opacity .2s}
+.big a.l{--c:#16707f;--t:light-dark(#e3f4f6,#123a40)}
+.big a.g{--c:#b8325e;--t:light-dark(#fbe9ef,#4a1a2b)}
+.big a:hover{filter:brightness(.96)}
+.big a.on{background:var(--c);color:#fff}
+.small{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}
+.small a{display:inline-flex;align-items:center;min-height:32px;padding:0 4px;font-size:14px;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent}
+.small a.on,.small a:hover{color:var(--blue);border-bottom-color:var(--rose)}
+.tabs a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.tabs.compact .big a{min-height:40px;padding:4px 8px}
+.tabs.compact .big a small{display:none}
+@media(max-width:600px){.big a b{font-size:16px}.big a small{font-size:12px}.small{gap:2px 14px}}
 </style>
-<nav class="tabs" aria-label="목차"><div class="wrap">
-  <a href="#fatima">파티마 · 1917</a><a href="#lourdes">루르드 · 1858</a><a href="#guadalupe">과달루페 · 1531</a><a href="#timeline">연표</a><a href="#gallery">성지 갤러리</a><a href="#compare">한눈에 비교</a>
+<nav class="tabs" id="tabs" aria-label="목차"><div class="wrap">
+  <div class="big">
+    <a href="#fatima"><b>파티마</b><small>포르투갈 · 1917</small></a>
+    <a href="#lourdes" class="l"><b>루르드</b><small>프랑스 · 1858</small></a>
+    <a href="#guadalupe" class="g"><b>과달루페</b><small>멕시코 · 1531</small></a>
+  </div>
+  <div class="small"><a href="#timeline">연표</a><a href="#gallery">성지 갤러리</a><a href="#compare">한눈에 비교</a></div>
 </div></nav>
 
 <style>
@@ -82,6 +113,20 @@ h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;text-wrap:balance;marg
 .card.link h3 a::after{content:"";position:absolute;inset:0;border-radius:18px}
 .card.link h3 a:focus-visible{outline:none}
 .card.link:focus-within{outline:3px solid var(--rose);outline-offset:2px}
+.more-info{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.more-info summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--blue);list-style:none}
+.more-info summary::-webkit-details-marker{display:none}
+.more-info summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.more-info[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.more-info summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px;border-radius:6px}
+.mi h4{font-family:"Gowun Batang",serif;font-size:18px;color:var(--blue);margin:12px 0 6px}
+.mi p{margin:0 0 10px;font-size:15.5px}
+.mi ul{margin:0 0 10px;padding-left:1.1em;font-size:15.5px}.mi li{margin-bottom:6px}
+.mi .src{font-size:13px;color:var(--mute)}
+.words{margin-top:6px;border-top:1px solid var(--line);padding-top:12px}
+.words .wt{margin:0 0 8px;font-weight:700;color:var(--rose);font-size:14px}
+.words blockquote{margin:0 0 10px;padding:10px 14px;background:var(--bg2);border-radius:12px;font-family:"Gowun Batang",serif;font-weight:700;color:var(--blue);line-height:1.6}
+.words blockquote span{display:block;margin-top:4px;font-family:"Noto Sans KR",sans-serif;font-weight:400;font-size:14px;color:var(--mute)}
 .more{display:inline-block;margin-top:4px;font-weight:700;color:var(--blue)}
 .card q{font-family:"Gowun Batang",serif;color:var(--blue);font-weight:700}
 @media(max-width:900px){.three{grid-template-columns:1fr}.ap .head{grid-template-columns:1fr}}
@@ -106,7 +151,32 @@ h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;text-wrap:balance;marg
         <li><b>태양의 기적</b> — 1917년 10월 13일, 비가 내리던 들판에 모인 수만 명의 군중 앞에서 태양이 빛깔을 바꾸며 회전하고 땅으로 내려오는 듯한 현상이 나타났습니다. 흠뻑 젖었던 옷과 땅이 순식간에 말랐다는 증언도 남아 있습니다.</li>
         <li>신앙이 없던 기자들까지 현장에 있었고, 포르투갈의 세속 일간지가 이 사건을 보도했습니다.</li>
         <li>2017년 프란치스코·히야친타 남매의 시성에는 브라질 소년의 치유가 기적으로 인정되었습니다.</li>
-      </ul></article>
+      </ul>
+        <details class="more-info">
+          <summary>파티마의 기적 더 알아보기</summary>
+          <div class="mi">
+            <h4>미리 약속된 기적</h4>
+            <p>1917년 7월 13일 발현 때 루치아가 모두가 믿을 수 있도록 기적을 보여 달라고 청하자, 성모님은 10월에 모든 사람이 믿을 수 있는 기적을 보여 주겠다고 약속하셨습니다. 이 약속은 8월과 9월에도 거듭되었습니다. 날짜와 장소를 미리 알린 기적이었기에, 10월 13일 코바 다 이리아에는 신자뿐 아니라 이를 확인하려는 사람들까지 수만 명이 모여들었습니다.</p>
+            <h4>1917년 10월 13일, 태양의 기적</h4>
+            <ul>
+              <li>아침부터 비가 쏟아져 군중은 진흙탕 속에서 흠뻑 젖은 채 기다렸습니다. 모인 사람은 적게는 3만, 많게는 7만~10만 명으로 추산됩니다.</li>
+              <li>한낮 무렵 성모님이 나타나시자 루치아가 “태양을 보세요!” 하고 외쳤습니다. 구름이 걷히며 드러난 태양은 눈이 부시지 않은 은빛 원반처럼 보였습니다.</li>
+              <li>태양은 불의 바퀴처럼 빙글빙글 돌며 여러 빛깔의 빛을 사방에 뿌렸고, 사람들과 풍경이 노랑, 빨강, 보랏빛으로 물들어 보였습니다.</li>
+              <li>이어 태양이 하늘에서 떨어져 나와 지그재그로 땅을 향해 내려오는 듯해, 군중은 세상의 끝이 온 줄 알고 비명을 지르며 무릎을 꿇었습니다. 태양은 곧 제자리로 돌아갔습니다.</li>
+              <li>약 10분 동안 이어진 이 현상이 끝난 뒤, 흠뻑 젖어 있던 옷과 땅이 순식간에 말라 있었다는 증언이 많이 남아 있습니다. 현장에서 수 킬로미터 떨어진 마을에서도 보았다는 사람들이 있었습니다.</li>
+            </ul>
+            <h4>그 시각, 세 목동이 본 것</h4>
+            <p>군중이 태양을 보는 동안 세 어린이는 하늘에서 다른 장면을 보았습니다. 태양 곁에 성 요셉과 아기 예수님이 나타나 세상을 축복하셨고, 이어 고통의 성모와 가르멜산의 성모의 모습이 차례로 보였습니다. 이는 묵주기도의 환희, 고통, 영광의 신비를 떠올리게 하는 장면으로 여겨집니다.</p>
+            <h4>믿지 않던 이들의 증언</h4>
+            <p>당시 포르투갈은 교회에 적대적인 공화국 정부 아래 있었습니다. 그런데 반교회 성향의 리스본 일간지 〈오 세쿨루(O Século)〉의 기자 아벨리누 드 알메이다가 현장을 지켜보고 이 사건을 보도했고, 잡지에는 놀란 군중의 사진이 실렸습니다. 조롱하려고 왔던 사람들까지 무엇인가를 보았다고 증언했다는 점이 이 기적을 더 널리 알렸습니다.</p>
+            <h4>그 밖의 표징들</h4>
+            <p>발현 때마다 현장의 사람들은 하늘이 갑자기 어두워지거나, 작은 흰 구름이 떡갈나무 위에 머물거나, 벌이 웅웅거리는 듯한 소리를 들었다고 증언했습니다. 9월 13일에는 빛나는 구체가 천천히 움직이고, 하늘에서 흰 꽃잎 같은 것이 내리다 땅에 닿기 전에 사라졌다고 합니다. 8월에는 지방 행정관이 아이들을 붙잡아 가두는 바람에 13일에 발현 장소에 가지 못했지만, 성모님은 19일 발리뉴스에서 다시 나타나셨습니다.</p>
+            <h4>교회가 인정한 치유의 기적</h4>
+            <p>두 목동의 시복과 시성을 위해서도 기적이 인정되었습니다. 2000년 시복에는 오랫동안 걷지 못하던 포르투갈 여성 마리아 에밀리아 산투스의 치유가, 2017년 시성에는 창문에서 떨어져 크게 다친 브라질 소년 루카스가 후유증 없이 회복된 일이 기적으로 인정되었습니다.</p>
+            <h4>다양한 해석</h4>
+            <p>태양의 기적은 세계 다른 곳의 천문대에서는 관측되지 않았습니다. 그래서 일부에서는 대기 현상이나 오래 태양을 바라본 데서 오는 착시로 설명하려 하지만, 수만 명이 같은 시각에 비슷한 것을 보았고 그 일이 미리 예고되었다는 점은 설명하기 어렵다는 의견도 많습니다. 교회는 1930년 파티마 발현을 믿을 만하다고 인정하면서, 이 사건을 성모님의 메시지에 귀 기울이라는 표징으로 받아들입니다.</p>
+          </div>
+        </details></article>
       <article class="card link"><h3><svg><use href="#i-msg"/></svg><a href="https://m.blog.naver.com/romi8300/221945026461" target="_blank" rel="noopener">메시지</a></h3><ul>
         <li><b>매일 묵주기도를 바치라</b> — 세계 평화와 전쟁의 종식을 위해.</li>
         <li><b>회개와 희생</b> — 죄인들의 회심을 위해 기도하고 작은 희생을 바치라.</li>
@@ -141,7 +211,20 @@ h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;text-wrap:balance;marg
         <li><b>“참회하라, 참회하라, 참회하라”</b> — 죄인들을 위해 기도하라.</li>
         <li><b>“이곳에 경당을 짓고 행렬하여 오라”</b> — 사제들에게 전하라고 하셨습니다.</li>
         <li>3월 25일, 이름을 묻는 베르나데트에게 <q>나는 원죄 없이 잉태된 이다</q>라고 답하셨습니다. 1854년 교황 비오 9세가 선포한 교의를, 그 뜻을 알지 못한 소녀가 그대로 전한 것입니다.</li>
-      </ul></article>
+      </ul>
+        <details class="more-info">
+          <summary>더 알아보기</summary>
+          <div class="mi">
+            <h4>“나는 원죄 없이 잉태된 이다”</h4>
+            <p>성모님은 흰 옷에 파란 허리띠를 매고 흰 베일을 쓴 모습으로, 팔에는 묵주를 걸고 발 위에는 노란 장미를 얹은 채 나타나셨습니다. 회개하고 죄인을 위해 기도하라고 당부하셨고, 이곳에 성당을 지으라고, 그리고 샘물을 마시고 그 물로 씻으라고 하셨습니다.</p>
+            <p>1858년 3월 25일 주님 탄생 예고 대축일, 베르나데트는 페이라말 본당 신부의 부탁대로 귀부인의 이름을 여쭈었습니다. 네 번이나 거듭 청하자 성모님은 두 손을 가슴에 모으고 하늘을 우러르며 “임마쿨레 콩셉시옹”이라고 답하셨습니다. 뜻을 몰랐던 베르나데트는 이 말을 잊지 않으려 계속 되뇌며 사제관까지 달려가 전했고, 깊이 감동한 신부는 곧바로 주교에게 보고했습니다. 소녀가 알 수 없었던 이 이름이 발현을 인정하는 결정적인 계기가 되었습니다.</p>
+            <p>교황 비오 9세가 칙서 「형언할 수 없으신 하느님」으로 원죄 없으신 잉태를 교의로 선포한 지 4년 만의 일이었습니다. 1907년 교황 비오 10세는 첫 발현일인 2월 11일을 ‘루르드의 복되신 동정 마리아 기념일’로 전례력에 넣었습니다.</p>
+            <h4>늘 낮은 자리를 택한 베르나데트</h4>
+            <p>베르나데트의 집안은 방앗간을 잃고 한때 버려진 감옥방에서 살 만큼 가난했지만, 가족은 매일 저녁 함께 묵주기도를 바쳤습니다.</p>
+            <p>발현 뒤에도 베르나데트는 자신을 내세우지 않았습니다. 사람들이 자기를 떠받드는 것을 꾸짖었고, 방문객이 두고 간 돈은 받지 않은 채 가난한 이들에게 베풀라고 권했습니다. 그 뒤 느베르의 애덕 수녀회에 들어가 병자를 돌보며 조용히 살다가, 첫 서원 때부터 지닌 십자가를 손에 쥐고 성모님께 기도하며 선종했습니다. 그녀의 고해 신부는 베르나데트의 삶 자체가 루르드의 어떤 기적보다도 설득력 있는 발현의 증거였다고 회고했습니다.</p>
+            <p class="src">참고: 가톨릭평화신문 리길재 기자 기사 내용을 요약했습니다.</p>
+          </div>
+        </details></article>
       <article class="card"><h3><svg><use href="#i-key"/></svg>의미</h3><ul>
         <li><b>원죄 없으신 잉태 교의</b>를 하늘이 확인해 준 사건으로 여겨집니다.</li>
         <li><b>가난하고 병든 이들</b>에게 다가오시는 성모님 — 루르드는 병자 순례의 중심지가 되었고, 첫 발현일인 2월 11일은 ‘세계 병자의 날’입니다.</li>
@@ -165,12 +248,40 @@ h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;text-wrap:balance;marg
         <li><b>한겨울의 장미</b> — 표징을 요구한 주교에게 가져가라며, 성모님은 12월의 메마른 언덕에 핀 카스티야 장미를 후안 디에고의 망토(틸마)에 담게 하셨습니다.</li>
         <li><b>틸마의 성화</b> — 주교 앞에서 틸마를 펼치자 장미가 쏟아지고 그 위에 성모님의 모습이 새겨져 있었습니다. 보통 수십 년이면 삭는 선인장 섬유 천이 오늘까지 보존되어 있습니다.</li>
         <li><b>치유</b> — 죽어 가던 삼촌 후안 베르나르디노가 성모님을 뵙고 나았습니다.</li>
-      </ul></article>
+      </ul>
+        <details class="more-info">
+          <summary>틸마의 성화 더 알아보기</summary>
+          <div class="mi">
+            <h4>틸마는 어떤 천인가</h4>
+            <p>틸마는 원주민들이 망토처럼 두르던 옷으로, 용설란(마게이) 섬유를 거칠게 짜서 만듭니다. 이런 천은 보통 20~30년이면 삭아 없어지지만, 후안 디에고의 틸마는 500년 가까이 지난 지금도 형태를 유지하고 있습니다. 게다가 처음 100여 년 동안은 유리 보호막도 없이 성당 벽에 걸려 촛불 연기와 습기, 순례자들의 손길에 그대로 노출되어 있었습니다.</p>
+            <h4>그림에 담긴 상징</h4>
+            <p>성화는 글을 몰랐던 아즈텍 원주민들이 그림만 보고도 뜻을 읽을 수 있는 ‘그림 편지’였습니다.</p>
+            <ul>
+              <li><b>태양을 등지고 선 모습</b> — 아즈텍인들이 섬기던 태양신보다 더 크신 분임을 나타냅니다.</li>
+              <li><b>발밑의 초승달</b> — 달의 신을 넘어서는 분이라는 뜻으로 읽혔습니다.</li>
+              <li><b>별이 수놓인 청록색 망토</b> — 청록색은 원주민에게 왕족과 신성함의 색이었습니다.</li>
+              <li><b>허리의 검은 띠</b> — 아즈텍 여인이 아기를 가졌을 때 매던 띠로, 태중에 아기 예수님을 품고 계심을 뜻합니다.</li>
+              <li><b>배 위의 네 꽃잎 꽃</b> — 원주민에게 하느님과 세상의 중심을 가리키는 표징이었습니다.</li>
+              <li><b>모은 두 손과 숙인 얼굴</b> — 스스로 신이 아니라 하느님께 기도하는 분임을 보여 줍니다. 얼굴빛은 원주민과 유럽인이 섞인 메스티소의 모습입니다.</li>
+            </ul>
+            <h4>시련을 견딘 성화</h4>
+            <p>1785년에는 액자를 닦던 사람이 실수로 강한 질산을 쏟았지만, 성화는 거의 손상되지 않고 옅은 얼룩만 남았다고 전해집니다. 1921년에는 제대 앞 꽃다발에 숨긴 폭탄이 터져 철제 십자가가 휘고 제대가 부서졌지만, 바로 위의 틸마는 멀쩡했습니다. 그 휘어진 십자가는 지금도 대성당에 보관되어 있습니다.</p>
+            <h4>연구와 전해지는 이야기</h4>
+            <p>20세기 들어 여러 학자가 틸마를 조사했습니다. 일부 연구자는 밑그림이나 붓 자국이 보이지 않는다고 했고, 망토의 별 배치가 1531년 12월 12일 멕시코 하늘의 별자리와 같다거나, 성모님의 눈동자에 사람의 모습이 비친다는 주장도 나왔습니다. 다만 이런 주장들은 과학계에서 의견이 엇갈리며, 교회가 공식적으로 확인한 내용은 아닙니다. 교회는 이 성화를 무엇보다 신앙의 표징으로 공경합니다.</p>
+            <h4>오늘날의 틸마</h4>
+            <p>틸마는 1976년부터 새 대성당 제대 뒤편 높은 곳에 방탄유리로 보호되어 모셔져 있습니다. 바로 아래로 움직이는 보도가 설치되어 있어서, 순례자들은 멈춰 서지 않고 차례로 성화를 올려다볼 수 있습니다. 1895년에는 교황 레오 13세의 승인으로 성화에 관을 씌우는 대관식이 거행되었습니다.</p>
+          </div>
+        </details></article>
       <article class="card"><h3><svg><use href="#i-msg"/></svg>메시지</h3><ul>
         <li><b>“이 언덕에 성당을 지어 달라”</b> — 그곳에서 모든 이에게 사랑과 위로와 도움을 주겠다고 하셨습니다.</li>
-        <li>근심하는 후안 디에고에게 하신 말씀: <q>너의 어머니인 내가 여기 있지 않느냐?</q></li>
         <li>가장 작고 보잘것없다고 여긴 이를 당신의 사자로 택하셨습니다.</li>
-      </ul></article>
+      </ul>
+        <div class="words">
+          <p class="wt">성모님의 말씀</p>
+          <blockquote>“나는 너희 모두의 자비로운 어머니다.”</blockquote>
+          <blockquote>“나를 사랑하고 믿으며 도움을 청하는 모든 이의 울부짖음을 듣고, 그들의 온갖 고통과 슬픔을 고쳐 주겠다.”</blockquote>
+          <blockquote>“내가 너의 어머니가 아니냐? 너는 나의 그림자, 나의 보호 아래 있지 않느냐?”<span>삼촌의 병환으로 걱정하던 후안 디에고에게 건네신 가장 유명한 위로의 말씀입니다.</span></blockquote>
+        </div></article>
       <article class="card"><h3><svg><use href="#i-key"/></svg>의미</h3><ul>
         <li>원주민의 얼굴과 옷차림을 한 성모님은 <b>정복자와 원주민 사이의 다리</b>가 되었고, 이후 수많은 원주민이 세례를 받았다고 전해집니다.</li>
         <li><b>아메리카 대륙의 수호성인</b>이자, 태중의 아기를 품은 모습 때문에 생명의 수호자로 공경받습니다.</li>
@@ -314,6 +425,17 @@ footer{background:var(--deep);color:#cfd8f5;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer b{font-family:"Gowun Batang",serif;color:#fff;font-size:17px}
 </style>
+<style>
+.totop{position:fixed;right:max(3vw,16px);bottom:24px;z-index:6;width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(20,40,110,.3);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{filter:brightness(1.1)}
+.totop:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.totop svg{width:24px;height:24px}
+</style>
+<button type="button" class="totop" id="totop" aria-label="맨 위로 가기" title="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <footer class="band"><div class="wrap">
   <b>성모님의 발현 — 그 의미와 메시지 그리고 기적들</b>
   <span>파티마 · 루르드 · 과달루페</span>
@@ -327,6 +449,9 @@ footer b{font-family:"Gowun Batang",serif;color:#fff;font-size:17px}
     for(const e of es){if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>a.classList.toggle('on',j===i))}}
   },{rootMargin:'-40% 0px -55% 0px'});
   secs.forEach(s=>s&&spy.observe(s));
+  const tabs=document.getElementById('tabs'),hero=document.querySelector('.hero');
+  const cmp=new IntersectionObserver(es=>{for(const e of es)tabs.classList.toggle('compact',!e.isIntersecting)},{threshold:0});
+  cmp.observe(hero);
 
   const btns=[...document.querySelectorAll('.filt button')];
   const items=[...document.querySelectorAll('#tl li')];
@@ -349,6 +474,20 @@ footer b{font-family:"Gowun Batang",serif;color:#fff;font-size:17px}
     };
     img.src=fig.dataset.img;
   }
+
+  const sl=[...document.querySelectorAll('.slides div')],dots=document.getElementById('dots'),capt=document.getElementById('capt');
+  let cur=0,timer;
+  sl.forEach((d,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',d.dataset.cap);b.addEventListener('click',()=>{show(k);start()});dots.append(b)});
+  const show=k=>{sl[cur].classList.remove('on');cur=k;const d=sl[cur];d.classList.remove('on');void d.offsetWidth;d.classList.add('on');capt.textContent=d.dataset.cap;[...dots.children].forEach((b,j)=>b.classList.toggle('on',j===cur))};
+  const start=()=>{clearInterval(timer);timer=setInterval(()=>show((cur+1)%sl.length),6000)};
+  show(0);start();
+
+  const totop=document.getElementById('totop');
+  let tick=false;
+  const upd=()=>{totop.classList.toggle('show',window.scrollY>200);tick=false};
+  window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  upd();
+  totop.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});document.querySelector('.hero h1').setAttribute('tabindex','-1');document.querySelector('.hero h1').focus({preventScroll:true})});
 
   const track=document.getElementById('track');
   const step=d=>{const c=track.querySelector('.shot');const w=c?c.getBoundingClientRect().width+18:300;track.scrollBy({left:d*w,behavior:'smooth'})};
